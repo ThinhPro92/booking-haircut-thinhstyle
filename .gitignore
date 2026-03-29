@@ -1,0 +1,46 @@
+# --- System Files ---
+.DS_Store
+Thumbs.db
+*.log
+
+# --- IDE/Editor Files ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Dependencies (Quan trọng nhất) ---
+# Loại bỏ node_modules ở cả 2 folder và root (nếu có)
+node_modules/
+ThinhStyle_CatLaSuong_Backend/node_modules/
+ThinhStyle_CatLaSuong_Frontend/node_modules/
+
+# --- Build Outputs ---
+# Loại bỏ folder dist của ThinhStyle_CatLaSuong_Backend và folder build/dist của ThinhStyle_CatLaSuong_Frontend
+ThinhStyle_CatLaSuong_Backend/dist/
+ThinhStyle_CatLaSuong_Frontend/dist/
+ThinhStyle_CatLaSuong_Frontend/build/
+
+# --- Environment Variables (Bảo mật) ---
+# Không bao giờ đẩy các file chứa mật khẩu/key lên GitHub
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+ThinhStyle_CatLaSuong_Backend/.env
+ThinhStyle_CatLaSuong_Frontend/.env.local
+
+# --- Debug/Coverage ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.eslintcache
+
+# --- Optional: OS specific ---
+.project
+.settings/
