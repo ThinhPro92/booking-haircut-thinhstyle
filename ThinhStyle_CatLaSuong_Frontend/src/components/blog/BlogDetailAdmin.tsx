@@ -19,7 +19,6 @@ const BlogDetailAdmin = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  // 1. Fetch data
   const { data: blog, isLoading } = useQuery({
     queryKey: ["admin-blog-detail", id],
     queryFn: () =>
@@ -27,17 +26,15 @@ const BlogDetailAdmin = () => {
     enabled: !!id,
   });
 
-  // 2. Mutation Xóa
   const deleteMutation = useMutation({
     mutationFn: () => axiosInstance.delete(`/blogs/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-blogs"] });
       toast.success("Đã xóa bài viết");
-      navigate("/admin/blogs"); // Quay lại danh sách
+      navigate("/admin/blogs");
     },
   });
 
-  // 3. Mutation Toggle Ẩn/Hiện
   const toggleMutation = useMutation({
     mutationFn: (isActive: boolean) =>
       axiosInstance.patch(`/blogs/${id}/toggle`, { isActive }),
@@ -58,7 +55,6 @@ const BlogDetailAdmin = () => {
 
   return (
     <div className="min-h-screen bg-black text-white pb-20">
-      {/* ADMIN ACTION BAR (Thanh công cụ cố định) */}
       <div className="sticky top-0 z-50 bg-zinc-900/90 backdrop-blur-md border-b border-zinc-800 p-4">
         <div className="container mx-auto max-w-5xl flex justify-between items-center">
           <Button
@@ -85,7 +81,7 @@ const BlogDetailAdmin = () => {
 
             <Button
               className="bg-orange hover:bg-orange/90 text-black font-bold"
-              onClick={() => navigate(`/admin/blogs?edit=${id}`)} // Mẹo: Điều hướng về trang danh sách và mở modal edit
+              onClick={() => navigate(`/admin/blogs?edit=${id}`)} 
             >
               <Pencil size={16} className="mr-2" /> CHỈNH SỬA
             </Button>
@@ -102,7 +98,6 @@ const BlogDetailAdmin = () => {
         </div>
       </div>
 
-      {/* CONTENT AREA (Giống Client nhưng có Badge trạng thái) */}
       <div className="container mx-auto max-w-4xl px-4 mt-10">
         {!blog.isActive && (
           <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-3 rounded-xl mb-6 text-center text-xs font-black uppercase tracking-widest">
@@ -137,7 +132,6 @@ const BlogDetailAdmin = () => {
   );
 };
 
-// Skeleton khi load bài viết
 const DetailSkeleton = () => (
   <div className="min-h-screen bg-black p-10 space-y-8">
     <Skeleton className="h-12 w-full bg-zinc-900 rounded-xl" />

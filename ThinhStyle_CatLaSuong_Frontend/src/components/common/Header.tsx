@@ -20,7 +20,6 @@ const Header = () => {
     logout();
     toast.success("Đã đăng xuất thành công. Hẹn gặp lại!");
   };
-  // Cập nhật đồng hồ VN mỗi giây
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
@@ -45,12 +44,10 @@ const Header = () => {
   return (
     <header className="bg-black/95 border-b border-orange/20 sticky top-0 z-50">
       <div className="container mx-auto px-4 h-20 flex justify-between items-center">
-        {/* Logo */}
         <Link to="/" className="text-white font-black text-2xl italic shrink-0">
           THINH <span className="text-orange text-3xl font-serif">STYLE</span>
         </Link>
 
-        {/* Navigation Desktop */}
         <nav className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <Link
@@ -77,7 +74,6 @@ const Header = () => {
 
           {isAuthenticated ? (
             <div className="flex items-center gap-4">
-              {/* Nút Lịch của tôi - Style công nghệ */}
               <Link to="/my-bookings">
                 <Button
                   variant="ghost"
@@ -125,7 +121,6 @@ const Header = () => {
             </Link>
           )}
 
-          {/* Mobile Menu Icon */}
           <Button variant="ghost" className="md:hidden text-orange">
             <LucideMenu />
           </Button>

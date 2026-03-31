@@ -51,7 +51,6 @@ const StaffManagement = () => {
   const toggleStatus = async (staff: Staff, field: keyof Staff) => {
     const newValue = !staff[field];
 
-    // Sử dụng toast.promise để xử lý tập trung logic thông báo và lỗi từ Backend
     toast.promise(
       updateStaffMutation.mutateAsync({
         id: staff.id,
@@ -61,7 +60,6 @@ const StaffManagement = () => {
         loading: "Đang kiểm tra lịch hẹn và cập nhật...",
         success: "Hệ thống đã cập nhật trạng thái thợ!",
         error: (err: any) => {
-          // Lấy message lỗi từ Backend ném về (ví dụ: "Không thể tạm dừng thợ vì đang có lịch...")
           return err.response?.data?.message || "Lỗi cập nhật trạng thái thợ";
         },
       },

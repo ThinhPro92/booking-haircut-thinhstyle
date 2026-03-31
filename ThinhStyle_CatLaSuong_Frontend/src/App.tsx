@@ -44,7 +44,6 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        {/* --- LUỒNG KHÁCH HÀNG (ClientLayout) --- */}
         <Route element={<ClientLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
@@ -60,12 +59,9 @@ const App = () => {
           </Route>
         </Route>
 
-        {/* --- LOGIN RIÊNG CHO ADMIN/STAFF --- */}
         <Route path="/admin/login" element={<AdminLogin />} />
 
-        {/* --- LUỒNG STAFF & ADMIN BẢO VỆ --- */}
         <Route element={<ProtectedRoute allowedRoles={["staff", "admin"]} />}>
-          {/* 1. Trang đổi mật khẩu: CHỈ DÀNH CHO STAFF */}
           <Route
             path="/admin/change-password"
             element={
@@ -79,10 +75,8 @@ const App = () => {
             }
           />
 
-          {/* 2. Layout chung cho nội bộ */}
           <Route
             element={
-              // Nếu là staff và chưa đổi pass thì bắt buộc đổi
               user?.role === "staff" && user?.mustChangePassword ? (
                 <Navigate to="/admin/change-password" replace />
               ) : (
@@ -90,7 +84,6 @@ const App = () => {
               )
             }
           >
-            {/* 2a. Các Route CHỈ DÀNH CHO ADMIN */}
             <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
               <Route path="/admin/staffs" element={<StaffManagement />} />
@@ -105,13 +98,11 @@ const App = () => {
               <Route path="/admin/reviews" element={<ReviewManagement />} />
             </Route>
 
-            {/* 2b. Các Route CHỈ DÀNH CHO STAFF */}
             <Route element={<ProtectedRoute allowedRoles={["staff"]} />}>
               <Route path="/staff/dashboard" element={<StaffDashboard />} />
             </Route>
           </Route>
         </Route>
-        {/* --- 404 NOT FOUND --- */}
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster position="top-center" richColors closeButton />

@@ -1,58 +1,10 @@
 import { Request, Response, NextFunction } from "express";
-import { GetDashboardStatsUseCase } from "../../../domain/use-cases/admin/GetDashboardStats";
-import { BookingRepository } from "../../../infrastructure/repositories/BookingRepository";
-import { ServiceRepository } from "../../../infrastructure/repositories/ServiceRepository";
-import { StaffRepository } from "../../../infrastructure/repositories/StaffRepository";
-import { CreateStaffWorkingHourUseCase } from "../../../domain/use-cases/admin/CreateStaffWorkingHour";
-import { GetStaffWorkingHoursUseCase } from "../../../domain/use-cases/admin/GetStaffWorkingHours";
-import { StaffWorkingHourRepository } from "../../../infrastructure/repositories/StaffWorkingHourRepository";
-import { GetAdvancedDashboardStatsUseCase } from "../../../domain/use-cases/admin/GetAdvancedDashboardStats";
-import { GetChartDataUseCase } from "../../../domain/use-cases/admin/GetChartData";
-import { GetViolationDetailsUseCase } from "../../../domain/use-cases/admin/GetViolationDetails";
-import { ViolationLogRepository } from "../../../infrastructure/repositories/ViolationLogRepository";
 import { ApiError } from "../../../shared/utils/ApiError";
-import { UserRepository } from "../../../infrastructure/repositories/UserRepository";
-import { toViolationLogResponse } from "../../../domain/entities/ViolationLog";
-import { BlacklistCustomerUseCase } from "../../../domain/use-cases/admin/BlacklistCustomer";
-import { StaffProps } from "../../../domain/entities/types";
-import { createStaff, toStaffResponse } from "../../../domain/entities/Staff";
-import { RegisterStaffUseCase } from "../../../domain/use-cases/auth/RegisterStaff";
 import { uploadImage } from "../../../shared/utils/cloudinary";
 import { UserModel } from "../../../infrastructure/database/models/User.model";
-
-const registerStaffUseCase = new RegisterStaffUseCase({
-  userRepository: new UserRepository(),
-  staffRepository: new StaffRepository(),
-});
-const bookingRepo = new BookingRepository();
-const staffRepo = new StaffRepository();
-const getDashboardStatsUseCase = new GetDashboardStatsUseCase({
-  bookingRepo,
-  serviceRepo: new ServiceRepository(),
-  staffRepo: staffRepo,
-});
-const createWorkingHourUseCase = new CreateStaffWorkingHourUseCase({
-  workingHourRepo: new StaffWorkingHourRepository(),
-  staffRepo: new StaffRepository(),
-});
-
-const getWorkingHoursUseCase = new GetStaffWorkingHoursUseCase({
-  workingHourRepo: new StaffWorkingHourRepository(),
-});
-const getAdvancedStatsUseCase = new GetAdvancedDashboardStatsUseCase({
-  bookingRepo,
-});
-const getChartDataUseCase = new GetChartDataUseCase({
-  bookingRepo: new BookingRepository(),
-});
-const violationLogRepo = new ViolationLogRepository();
-const getViolationDetailsUseCase = new GetViolationDetailsUseCase({
-  userRepo: new UserRepository(),
-  violationLogRepo,
-});
-const blacklistCustomerUseCase = new BlacklistCustomerUseCase({
-  userRepo: new UserRepository(),
-});
+import { toViolationLogResponse } from "../../../domain/entities/ViolationLog";
+import { createStaff, toStaffResponse } from "../../../domain/entities/Staff";
+import { AdminFactory } from "./factories/AdminFactory";
 
 export const adminController = {
   getDashboardStats: async (
@@ -62,9 +14,8 @@ export const adminController = {
   ) => {
     try {
       const { range = "today" } = req.query;
-      const stats = await getDashboardStatsUseCase.execute(
-        range as "today" | "week" | "month",
-      );
+      const useCase = AdminFactory.getGetDashboardStatsUseCase();
+      const stats = await useCase.execute(range as "today" | "week" | "month");
 
       res.json({
         success: true,
@@ -81,8 +32,8 @@ export const adminController = {
   ) => {
     try {
       const staffId = req.params.staffId as string;
-
-      const hours = await getWorkingHoursUseCase.execute(staffId);
+      const useCase = AdminFactory.getGetStaffWorkingHoursUseCase();
+      const hours = await useCase.execute(staffId);
       res.json({
         success: true,
         data: hours,
@@ -119,7 +70,8 @@ export const adminController = {
         );
       }
 
-      const created = await createWorkingHourUseCase.execute(
+      const useCase = AdminFactory.getCreateStaffWorkingHourUseCase();
+      const created = await useCase.execute(
         adminId!,
         staffId,
         formattedDays,
@@ -138,7 +90,8 @@ export const adminController = {
   },
   getAdvancedStats: async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const stats = await getAdvancedStatsUseCase.execute();
+      const useCase = AdminFactory.getGetAdvancedDashboardStatsUseCase();
+      const stats = await useCase.execute();
       res.json({
         success: true,
         data: stats,
@@ -149,7 +102,8 @@ export const adminController = {
   },
   getChartData: async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const data = await getChartDataUseCase.execute();
+      const useCase = AdminFactory.getGetChartDataUseCase();
+      const data = await useCase.execute();
       res.json({
         success: true,
         data,
@@ -164,7 +118,7 @@ export const adminController = {
     next: NextFunction,
   ) => {
     try {
-      const userRepo = new UserRepository();
+      const userRepo = AdminFactory.getUserRepository();
       const users = await userRepo.findViolators();
 
       res.json({
@@ -187,8 +141,8 @@ export const adminController = {
   ) => {
     try {
       const customerId = req.params.customerId as string;
-
-      const details = await getViolationDetailsUseCase.execute(customerId);
+      const useCase = AdminFactory.getGetViolationDetailsUseCase();
+      const details = await useCase.execute(customerId);
 
       res.json({
         success: true,
@@ -213,7 +167,8 @@ export const adminController = {
       const customerId = req.params.customerId as string;
       const { reason, isBlacklist } = req.body;
 
-      const updatedUser = await blacklistCustomerUseCase.execute(
+      const useCase = AdminFactory.getBlacklistCustomerUseCase();
+      const updatedUser = await useCase.execute(
         customerId,
         reason,
         isBlacklist,
@@ -230,7 +185,8 @@ export const adminController = {
   },
   getAllStaffs: async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const staffs = await staffRepo.findAll(); // Hết lỗi findAll
+      const staffRepo = AdminFactory.getStaffRepository();
+      const staffs = await staffRepo.findAll();
       res.json({
         success: true,
         data: staffs,
@@ -251,7 +207,8 @@ export const adminController = {
         avatarUrl = await uploadImage(req.file, "staffs");
       }
 
-      const { user, staff } = await registerStaffUseCase.execute(
+      const useCase = AdminFactory.getRegisterStaffUseCase();
+      const { user, staff } = await useCase.execute(
         adminId,
         email,
         name,
@@ -272,6 +229,9 @@ export const adminController = {
     try {
       const staffId = req.params.staffId as string;
       const { name, role, isActive, isBookable } = req.body;
+
+      const staffRepo = AdminFactory.getStaffRepository();
+      const bookingRepo = AdminFactory.getBookingRepository();
 
       const currentStaff = await staffRepo.findById(staffId);
       if (!currentStaff) throw new ApiError(404, "Không tìm thấy thợ");

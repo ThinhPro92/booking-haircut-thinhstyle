@@ -33,13 +33,10 @@ const ChangePassword = () => {
 
   const onSubmit = async (data: ChangePasswordForm) => {
     try {
-      // Sử dụng hàm từ store để cập nhật
       await updateFirstPassword(data.newPassword);
 
       toast.success("Đổi mật khẩu thành công! Chào mừng bạn.");
 
-      // Sau khi đổi xong, flag mustChangePassword đã thành false trong store
-      // Điều hướng thẳng vào dashboard
       navigate("/staff/dashboard");
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
@@ -55,7 +52,6 @@ const ChangePassword = () => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
-        {/* Decor */}
         <div className="absolute top-0 right-0 p-4 opacity-10">
           <Lock size={120} className="text-orange" />
         </div>

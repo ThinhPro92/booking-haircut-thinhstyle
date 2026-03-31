@@ -139,7 +139,6 @@ const CategoryManagement = () => {
                     }
                     className={cn(
                       "scale-75 transition-all",
-                      // Khi check thì xanh, không check thì xám đậm
                       "data-[state=checked]:bg-green-600 data-[state=unchecked]:bg-zinc-800",
                     )}
                   />
@@ -160,7 +159,6 @@ const CategoryManagement = () => {
                 </Button>
               </div>
 
-              {/* Vạch nhỏ chỉ thị bên cạnh */}
               {cat.isActive && (
                 <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-5 bg-orange rounded-r-full" />
               )}

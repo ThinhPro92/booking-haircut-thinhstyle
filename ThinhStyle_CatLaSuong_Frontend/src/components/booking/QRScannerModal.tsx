@@ -22,7 +22,6 @@ const QRScannerModal = ({
 
   useEffect(() => {
     if (isOpen) {
-      // Đợi một nhịp để Dialog render xong DOM
       const timer = setTimeout(() => {
         const element = document.getElementById("reader");
         if (element && !scannerRef.current) {
@@ -66,7 +65,6 @@ const QRScannerModal = ({
             QUÉT MÃ <span className="text-orange">CHECK-IN</span>
           </DialogTitle>
         </DialogHeader>
-        {/* Quan trọng: div này phải tồn tại */}
         <div className="relative mt-4">
           <div
             id="reader"

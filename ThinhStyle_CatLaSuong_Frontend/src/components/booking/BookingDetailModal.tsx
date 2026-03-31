@@ -96,7 +96,6 @@ const BookingDetailModal = ({
   const services = booking.services?.length ? booking.services : detailServices;
   const totalPrice = services.reduce((sum, s) => sum + s.price, 0);
 
-  // MỚI: Chỉ cần trạng thái cho phép là có thể hủy, nhưng sẽ bị phạt
   const canCancelStatus = ["pending", "confirmed"].includes(booking.status);
 
   return (
@@ -205,7 +204,6 @@ const BookingDetailModal = ({
             </div>
           </div>
 
-          {/* MỚI: Cảnh báo hủy luôn bị tính vi phạm */}
           {canCancelStatus && (
             <div className="p-4 rounded-2xl flex gap-3 border bg-red-500/5 border-red-500/20">
               <AlertCircle className="text-red-500" size={18} />

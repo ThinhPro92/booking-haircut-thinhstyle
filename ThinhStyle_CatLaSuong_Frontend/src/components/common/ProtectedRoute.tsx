@@ -28,9 +28,7 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
     );
   }
 
-  // Chưa đăng nhập: Chuyển hướng về login và lưu lại vị trí trang đang định vào (state: { from: location })
   if (!user) {
-    // Nếu đường dẫn bắt đầu bằng /staff hoặc /admin thì về /admin/login, ngược lại về /auth/login
     const loginPath =
       location.pathname.startsWith("/staff") ||
       location.pathname.startsWith("/admin")
@@ -39,7 +37,6 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
     return <Navigate to={loginPath} state={{ from: location }} replace />;
   }
 
-  // Sai quyền: Chuyển về Home
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     toast.warning("Bạn không có quyền truy cập khu vực này");
     return <Navigate to="/" replace />;

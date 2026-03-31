@@ -48,7 +48,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="font-bold uppercase mb-6 text-orange-500 tracking-widest text-sm font-sans">
               Liên kết nhanh
@@ -89,7 +88,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h4 className="font-bold uppercase mb-6 text-orange-500 tracking-widest text-sm font-sans">
               Thông tin liên hệ
@@ -110,7 +108,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Working Hours */}
           <div>
             <h4 className="font-bold uppercase mb-6 text-orange-500 tracking-widest text-sm font-sans">
               Giờ làm việc

@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom"; // Thêm Link vào đây
+import { useParams, Link } from "react-router-dom"; 
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "@/lib/axios";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,6 @@ const BlogDetail = () => {
 
   return (
     <div className="min-h-screen bg-black text-white pb-20">
-      {/* Banner Image */}
       <div className="relative h-[50vh] w-full">
         <img
           src={blog.thumbnail || blog.coverImage}
@@ -71,7 +70,6 @@ const BlogDetail = () => {
           </span>
         </div>
 
-        {/* Nội dung bài viết */}
         <div
           className="prose prose-invert prose-orange max-w-none 
           prose-headings:italic prose-headings:uppercase prose-headings:font-black

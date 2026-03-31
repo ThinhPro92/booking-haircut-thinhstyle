@@ -236,14 +236,13 @@ const MyBookings = () => {
                             size="sm"
                             className="border-zinc-800 text-zinc-400 group-hover:border-orange group-hover:text-orange transition-colors rounded-xl"
                             onClick={(e) => {
-                              e.stopPropagation(); // Ngăn mở Modal chi tiết
+                              e.stopPropagation();
                               setSelectedBooking(booking);
                             }}
                           >
                             CHI TIẾT
                           </Button>
 
-                          {/* NÚT REVIEW CHỈ HIỆN KHI TRẠNG THÁI LÀ COMPLETED */}
                           {booking.status === "completed" &&
                             (booking.isReviewed ? (
                               <Button

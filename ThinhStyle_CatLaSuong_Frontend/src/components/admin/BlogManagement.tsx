@@ -7,7 +7,7 @@ import {
   Search,
   Pencil,
   Trash2,
-  Eye, // Icon xem chi tiết
+  Eye,
   Image as Loader2,
   ChevronLeft,
   ChevronRight,
@@ -29,7 +29,6 @@ const BlogManagement = () => {
   const [selectedBlog, setSelectedBlog] = useState<Blog | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // 1. Fetch dữ liệu
   const { data, isLoading } = useQuery<PaginatedBlogResponse>({
     queryKey: ["admin-blogs", page, searchTerm],
     queryFn: async () => {
@@ -40,7 +39,6 @@ const BlogManagement = () => {
     },
   });
 
-  // 2. Mutation Xóa
   const deleteMutation = useMutation({
     mutationFn: (id: string) => axiosInstance.delete(`/blogs/${id}`),
     onSuccess: () => {
@@ -49,7 +47,6 @@ const BlogManagement = () => {
     },
   });
 
-  // 3. Mutation Toggle Trạng thái
   const toggleMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>
       axiosInstance.patch(`/blogs/${id}/toggle`, { isActive }),
@@ -74,7 +71,6 @@ const BlogManagement = () => {
 
   return (
     <div className="p-6 space-y-8 bg-black min-h-screen text-white">
-      {/* Header & Search */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-black italic uppercase tracking-tighter">
@@ -105,7 +101,6 @@ const BlogManagement = () => {
         />
       </div>
 
-      {/* Table */}
       <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -181,7 +176,6 @@ const BlogManagement = () => {
                   </td>
                   <td className="p-4 text-right">
                     <div className="flex justify-end gap-1">
-                      {/* NÚT XEM CHI TIẾT */}
                       <Button
                         size="icon"
                         variant="ghost"
@@ -223,7 +217,6 @@ const BlogManagement = () => {
         </table>
       </div>
 
-      {/* Pagination */}
       <div className="flex items-center justify-between">
         <p className="text-xs text-zinc-500 font-bold uppercase">
           Tổng: {data?.total || 0} bài viết

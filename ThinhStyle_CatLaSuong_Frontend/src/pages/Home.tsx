@@ -53,7 +53,6 @@ const Home = () => {
   const allReviews = data?.publicReviews || [];
   return (
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden">
-      {/* 1. HERO SECTION */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
@@ -86,7 +85,6 @@ const Home = () => {
                 {BANNERS[currentBanner].sub}
               </p>
 
-              {/* Button CTA - Đã sửa màu cam rực rỡ và text đen đậm */}
               <Button
                 asChild
                 size="lg"
@@ -106,7 +104,6 @@ const Home = () => {
       </section>
 
       <div className="container mx-auto px-4 space-y-32 py-20 pb-40">
-        {/* 1.5 EXPLORE CARDS */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 -mt-40 relative z-30">
           <Link to="/services" className="group">
             <div className="bg-zinc-900 border border-white/10 p-10 hover:border-orange-500/50 transition-all relative overflow-hidden h-full shadow-2xl">
@@ -145,7 +142,6 @@ const Home = () => {
           </Link>
         </section>
 
-        {/* CÁC PHẦN KHÁC (Service, Review, Blog) GIỮ NGUYÊN */}
         <section>
           <div className="flex justify-between items-end mb-12">
             <TitleSection sub="Dịch vụ" main="Combo Đẳng Cấp" />
@@ -169,7 +165,6 @@ const Home = () => {
           </div>
 
           <div className="relative flex overflow-x-hidden">
-            {/* Tạo dải card chạy liên tục */}
             <motion.div
               className="flex gap-8 whitespace-nowrap"
               animate={{ x: ["0%", "-50%"] }}
@@ -208,7 +203,6 @@ const Home = () => {
   );
 };
 
-// ... Các Sub-components TitleSection, ServiceCard, ReviewCard, BlogCard, LoadingScreen giữ nguyên như bản trước ...
 const TitleSection = ({ sub, main }: { sub: string; main: string }) => (
   <div className="mb-12 border-l-2 border-orange-500 pl-4">
     <span className="text-orange-500 font-bold tracking-[0.2em] uppercase text-xs">
@@ -254,7 +248,6 @@ const ServiceCard = ({ service }: { service: Service }) => (
 );
 
 const ReviewCard = ({ review }: { review: Review }) => {
-  // Tạo tên hiển thị mặc định nếu customerName bị undefined
   const displayName = review.customerName || "Khách hàng";
 
   return (
@@ -263,7 +256,6 @@ const ReviewCard = ({ review }: { review: Review }) => {
         <Avatar className="h-10 w-10 border border-orange-500/20">
           <AvatarImage src={review.customerAvatar} />
           <AvatarFallback className="bg-orange-500 text-black font-bold">
-            {/* Dùng Optional Chaining và xử lý ký tự đầu an toàn */}
             {displayName.charAt(0).toUpperCase()}
           </AvatarFallback>
         </Avatar>

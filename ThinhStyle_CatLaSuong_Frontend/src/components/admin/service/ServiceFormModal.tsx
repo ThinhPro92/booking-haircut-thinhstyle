@@ -41,13 +41,12 @@ const ServiceFormModal = ({
 
   const [formData, setFormData] = useState({
     name: "",
-    price: 50000, // Khởi đầu 50.000đ
-    totalDuration: 20, // Khởi đầu 20p
-    barberDuration: 20, // Khởi đầu 20p
+    price: 50000,
+    totalDuration: 20,
+    barberDuration: 20,
     categoryId: "",
   });
 
-  // Lấy danh sách category để chọn
   const { data: categories = [] } = useQuery<ServiceCategory[]>({
     queryKey: ["adminCategories"],
     queryFn: () =>
@@ -82,12 +81,10 @@ const ServiceFormModal = ({
     }
   }, [service, isOpen]);
 
-  // Tạo mảng thời gian từ 5 - 180 phút, bước nhảy 5p
   const durationOptions = Array.from({ length: 36 }, (_, i) => (i + 1) * 5);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // VALIDATION TRƯỚC KHI GỬI
     if (!formData.categoryId) return toast.error("Vui lòng chọn danh mục!");
     if (!formData.name.trim())
       return toast.error("Tên dịch vụ không được để trống!");
@@ -95,7 +92,6 @@ const ServiceFormModal = ({
 
     setLoading(true);
     const data = new FormData();
-    // Gán dữ liệu cẩn thận vào FormData
     data.append("name", formData.name.trim());
     data.append("categoryId", formData.categoryId);
     data.append("price", formData.price.toString());
@@ -122,7 +118,6 @@ const ServiceFormModal = ({
       onClose();
     } catch (error) {
       const err = error as AxiosError<ApiErrorResponse>;
-      // Log lỗi chi tiết để bạn dễ debug
       console.error("Payload error:", err.response?.data);
       toast.error(err.response?.data?.message || "Lỗi khi lưu dữ liệu");
     } finally {
@@ -143,7 +138,6 @@ const ServiceFormModal = ({
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          {/* Image Preview */}
           <div className="relative group w-full h-32 bg-zinc-900 border-2 border-dashed border-zinc-800 rounded-xl overflow-hidden flex flex-col items-center justify-center">
             {previewUrl ? (
               <img

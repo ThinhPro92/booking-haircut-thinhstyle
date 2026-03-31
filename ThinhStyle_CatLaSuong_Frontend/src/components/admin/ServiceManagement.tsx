@@ -21,7 +21,6 @@ const ServiceManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
 
-  // Lấy danh sách dịch vụ (bao gồm cả những cái đã ẩn)
   const { data: services = [], isLoading } = useQuery<Service[]>({
     queryKey: ["adminServices"],
     queryFn: () =>
@@ -40,10 +39,9 @@ const ServiceManagement = () => {
         .then((res) => res.data.data),
   });
 
-  // Mutation thay đổi trạng thái ẩn/hiện
   const toggleMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>
-      axiosInstance.patch(`/services/${id}`, { isActive }), // Backend dùng router.patch("/:id")
+      axiosInstance.patch(`/services/${id}`, { isActive }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["adminServices"] });
       toast.success("Cập nhật trạng thái thành công");
@@ -63,7 +61,6 @@ const ServiceManagement = () => {
 
   return (
     <div className="p-6 bg-black min-h-screen text-white">
-      {/* Header Section */}
       <div className="flex justify-between items-center mb-10 border-b border-zinc-900 pb-8">
         <div>
           <h1 className="text-3xl font-black italic uppercase tracking-tighter flex items-center gap-3">
@@ -85,7 +82,6 @@ const ServiceManagement = () => {
         </Button>
       </div>
 
-      {/* Grid Danh sách */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((service: Service) => {
           const category = categories.find((c) => c.id === service.categoryId);
@@ -99,7 +95,6 @@ const ServiceManagement = () => {
                   : "border-red-950/30 bg-zinc-950",
               )}
             >
-              {/* Ribbon báo ẩn */}
               {!service.isActive && (
                 <div className="absolute top-0 right-0 bg-red-600 text-white text-[8px] font-black px-2 py-1 z-10 uppercase italic">
                   Đã ẩn
@@ -108,7 +103,6 @@ const ServiceManagement = () => {
 
               <div className="p-5">
                 <div className="flex gap-5">
-                  {/* Image/Icon Box */}
                   <div
                     className={cn(
                       "w-24 h-24 rounded-none border shrink-0 transition-all duration-500 overflow-hidden bg-black",
@@ -133,7 +127,6 @@ const ServiceManagement = () => {
                     )}
                   </div>
 
-                  {/* Info Box */}
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-start">
                       <span className="text-[9px] font-black uppercase bg-zinc-800 text-orange px-2 py-0.5 flex items-center gap-1 border border-zinc-700">
@@ -183,7 +176,6 @@ const ServiceManagement = () => {
                   </div>
                 </div>
 
-                {/* Nút Sửa duy nhất */}
                 <div className="mt-5 pt-5 border-t border-zinc-900/50">
                   <Button
                     onClick={() => {
@@ -207,7 +199,6 @@ const ServiceManagement = () => {
         })}
       </div>
 
-      {/* Empty State */}
       {services.length === 0 && (
         <div className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-900">
           <AlertCircle size={48} className="text-zinc-800 mb-4" />
