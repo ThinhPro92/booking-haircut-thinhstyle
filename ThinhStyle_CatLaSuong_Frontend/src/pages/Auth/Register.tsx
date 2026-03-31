@@ -1,4 +1,3 @@
-// src/pages/Auth/Register.tsx
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,7 +10,6 @@ import { useNavigate, Link } from "react-router-dom";
 import { registerSchema } from "@/lib/validations/auth";
 import { AxiosError } from "axios";
 
-// Định nghĩa Type từ Schema để sạch code
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 const Register = () => {
@@ -28,10 +26,9 @@ const Register = () => {
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: { phone: "", name: "", email: "", otp: "" },
-    mode: "onChange", // Validate ngay khi người dùng gõ để tăng trải nghiệm
+    mode: "onChange",
   });
 
-  // Bước 1: Chỉ validate Phone và Name trước khi gửi OTP
   const handleRequestOtp = async () => {
     const isStep1Valid = await trigger(["phone", "name", "email"]);
     if (isStep1Valid) {
@@ -49,7 +46,6 @@ const Register = () => {
     }
   };
 
-  // Bước 2: Xác nhận tất cả thông tin
   const onConfirm = async (data: RegisterFormValues) => {
     try {
       await verifyOtp({

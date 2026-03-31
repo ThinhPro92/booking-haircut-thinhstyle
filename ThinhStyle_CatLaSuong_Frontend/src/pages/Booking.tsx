@@ -44,7 +44,7 @@ interface APIErrorData {
 
 interface BookingSuccessResult {
   booking: Booking;
-  qrCode: string; // Đây nên là một DataURL (base64) của ảnh QR
+  qrCode: string;
 }
 
 const BookingPage = () => {
@@ -83,13 +83,11 @@ const BookingPage = () => {
   const { data: myBookings = [] } = useQuery<Booking[]>({
     queryKey: ["myBookings"],
     queryFn: async () => {
-      // Lưu ý: Endpoint này nên trả về danh sách lịch hẹn của User hiện tại
       const res = await axiosInstance.get("/bookings/my");
       return res.data.data;
     },
   });
 
-  // Cập nhật Logic kiểm tra: Chặn nếu có bất kỳ lịch nào chưa kết thúc
   const activeBooking = myBookings.find((b) =>
     ["pending", "confirmed", "in_progress"].includes(b.status),
   );
@@ -168,13 +166,11 @@ const BookingPage = () => {
   const handleToggleService = (serviceId: string) => {
     const currentIds = form.getValues("serviceIds") || [];
     if (currentIds.includes(serviceId)) {
-      // Nếu đã chọn thì bỏ chọn (trừ khi bạn muốn bắt buộc chọn ít nhất 1)
       form.setValue(
         "serviceIds",
         currentIds.filter((id) => id !== serviceId),
       );
     } else {
-      // Nếu chưa chọn thì thêm vào mảng
       form.setValue("serviceIds", [...currentIds, serviceId]);
     }
   };
@@ -275,7 +271,6 @@ const BookingPage = () => {
                           : "border-zinc-800 bg-zinc-950 hover:border-zinc-600",
                       )}
                     >
-                      {/* Khung ảnh thợ */}
                       <div className="relative w-16 h-16 flex-shrink-0">
                         <div
                           className={cn(
@@ -301,7 +296,6 @@ const BookingPage = () => {
                         )}
                       </div>
 
-                      {/* Thông tin thợ */}
                       <div className="flex-1">
                         <h3
                           className={cn(
@@ -317,7 +311,6 @@ const BookingPage = () => {
                           {staff.role || "Barber"}
                         </p>
 
-                        {/* Badge nhỏ hiển thị trạng thái hoặc kinh nghiệm nếu cần */}
                         <div className="mt-2 flex gap-1">
                           <span className="text-[8px] bg-zinc-900 text-zinc-400 px-2 py-0.5 rounded-full border border-zinc-800 uppercase font-black">
                             Chuyên nghiệp
@@ -325,7 +318,6 @@ const BookingPage = () => {
                         </div>
                       </div>
 
-                      {/* Hiệu ứng tia sáng nhỏ khi hover (tùy chọn) */}
                       <div className="absolute top-0 -right-4 w-12 h-full bg-white/5 skew-x-[25deg] transition-transform duration-500 group-hover:-translate-x-40" />
                     </button>
                   ))}
@@ -365,14 +357,12 @@ const BookingPage = () => {
                         control={form.control}
                         name="serviceIds"
                         render={() => (
-                          // Bỏ 'field' vì ta dùng form.setValue trực tiếp
                           <FormItem>
                             <FormLabel className="text-orange font-bold uppercase">
                               Chọn dịch vụ (Có thể chọn nhiều)
                             </FormLabel>
                             <div className="space-y-10">
                               {categories.map((category: ServiceCategory) => {
-                                // Loại bỏ (category as any), sử dụng category.id hoặc category._id tùy theo interface ServiceCategory
                                 const catId = category.id;
 
                                 const categoryServices = services.filter(
@@ -383,7 +373,6 @@ const BookingPage = () => {
 
                                 return (
                                   <div key={catId} className="space-y-4">
-                                    {/* Tên danh mục màu cam nổi bật */}
                                     <div className="flex items-center gap-3">
                                       <h3 className="text-orange font-black italic uppercase tracking-tighter text-lg">
                                         {category.name}
@@ -394,7 +383,7 @@ const BookingPage = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                       {categoryServices.map(
                                         (service: Service) => {
-                                          const sId = service.id; // Sử dụng trực tiếp từ interface Service
+                                          const sId = service.id;
                                           const isSelected =
                                             selectedServiceIds.includes(sId);
 
@@ -411,7 +400,6 @@ const BookingPage = () => {
                                                   : "border-zinc-800 hover:border-orange/50 bg-zinc-900/30",
                                               )}
                                             >
-                                              {/* Hiệu ứng vát góc nhẹ cho UI hiện đại hơn */}
                                               <div className="relative z-10">
                                                 <p
                                                   className={cn(

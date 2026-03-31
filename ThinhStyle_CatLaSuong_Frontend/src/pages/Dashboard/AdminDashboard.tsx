@@ -27,16 +27,14 @@ const AdminDashboard = () => {
   const queryClient = useQueryClient();
   const [selectedCustomer, setSelectedCustomer] = useState<string | null>(null);
   const [range, setRange] = useState("month");
-  // Stats tổng quan
   const { data: stats, isLoading: statsLoading } = useQuery<DashboardStats>({
-    queryKey: ["adminStats", range], // Thêm range vào key để fetch lại khi đổi
+    queryKey: ["adminStats", range], 
     queryFn: () =>
       axiosInstance
         .get<APIResponse<DashboardStats>>(`/admin/dashboard?range=${range}`)
         .then((res) => res.data.data),
   });
 
-  // Dữ liệu biểu đồ
   const { data: chartData, isLoading: chartLoading } = useQuery<ChartData>({
     queryKey: ["adminChartData"],
     queryFn: () =>
@@ -45,7 +43,6 @@ const AdminDashboard = () => {
         .then((res) => res.data.data),
   });
 
-  // Danh sách khách hàng vi phạm
   const { data: violations = [], isLoading: violationLoading } = useQuery<
     ViolationSummary[]
   >({
@@ -107,7 +104,6 @@ const AdminDashboard = () => {
             <option value="month">Tháng này</option>
           </select>
         </div>
-        {/* Thẻ chỉ số tổng quan */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {[
             {
@@ -166,7 +162,6 @@ const AdminDashboard = () => {
           ))}
         </div>
 
-        {/* Biểu đồ phân tích */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           <Card className="bg-zinc-900 border-zinc-800 p-6">
             <CardHeader className="px-0 pt-0">
@@ -251,7 +246,6 @@ const AdminDashboard = () => {
           </Card>
         </div>
 
-        {/* Danh sách vi phạm */}
         <Card className="bg-zinc-900 border-zinc-800 overflow-hidden">
           <CardHeader className="border-b border-zinc-800/50 p-6">
             <div className="flex justify-between items-center">

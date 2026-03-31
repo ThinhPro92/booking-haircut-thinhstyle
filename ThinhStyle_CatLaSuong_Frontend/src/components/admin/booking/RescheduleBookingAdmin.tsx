@@ -32,7 +32,6 @@ export const RescheduleBookingAdmin = ({
 }: RescheduleBookingAdminProps) => {
   const queryClient = useQueryClient();
 
-  // 1. Lấy danh sách thợ trước để dùng cho việc hiển thị tên thợ hiện tại
   const { data: staffList = [] } = useQuery<Staff[]>({
     queryKey: ["staffs"],
     queryFn: async () => {
@@ -41,15 +40,12 @@ export const RescheduleBookingAdmin = ({
     },
   });
 
-  // 2. State
   const [newTime, setNewTime] = useState<string>(
     booking ? dayjs(booking.startTime).format("YYYY-MM-DDTHH:mm") : "",
   );
-  // Đảm bảo lấy staffId từ booking làm mặc định
   const [newStaffId, setNewStaffId] = useState<string>(booking?.staffId || "");
   const [reason, setReason] = useState<string>("");
 
-  // Tìm tên thợ hiện tại để hiển thị ở "Lịch hiện tại"
   const currentStaffName =
     booking?.staff?.name ||
     staffList.find(
@@ -61,7 +57,6 @@ export const RescheduleBookingAdmin = ({
     mutationFn: (data: ReschedulePayload) =>
       axiosInstance.patch(`/bookings/${booking?.id}`, data),
     onSuccess: () => {
-      // Quan trọng: Phải invalidate đúng key để table ở file cha load lại dữ liệu mới
       queryClient.invalidateQueries({ queryKey: ["admin-bookings"] });
       toast.success("Đã cập nhật lịch hẹn và thợ mới");
       onClose();
@@ -119,6 +114,7 @@ export const RescheduleBookingAdmin = ({
                 Thời gian mới
               </label>
               <input
+                title="date"
                 type="datetime-local"
                 value={newTime}
                 className="w-full bg-zinc-900 border-zinc-800 rounded-xl h-12 px-4 text-white outline-none focus:border-orange transition-all"
@@ -131,12 +127,12 @@ export const RescheduleBookingAdmin = ({
                 Barber mới
               </label>
               <select
+                title="newStaff"
                 value={newStaffId}
                 onChange={(e) => setNewStaffId(e.target.value)}
                 className="w-full bg-zinc-900 border-zinc-800 rounded-xl h-12 px-4 text-white outline-none focus:border-orange transition-all"
               >
                 {staffList.map((staff: any) => {
-                  // Ép lấy ID chuẩn nhất (thường là _id trong MongoDB)
                   const sId = staff._id || staff.id;
                   return (
                     <option key={sId} value={sId}>

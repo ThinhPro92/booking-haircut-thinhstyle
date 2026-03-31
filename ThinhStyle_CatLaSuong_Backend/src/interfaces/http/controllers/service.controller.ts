@@ -72,7 +72,7 @@ export const serviceController = {
 
   updateCategory: async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const id = req.params.id as string; 
+      const id = req.params.id as string;
       const updates = req.body;
       const updated = await updateCategoryUseCase.execute(id, updates);
       res.json({ success: true, data: toServiceCategoryResponse(updated) });

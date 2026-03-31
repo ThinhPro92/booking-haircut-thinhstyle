@@ -7,7 +7,6 @@ import { Clock, Scissors, ArrowRight, Star } from "lucide-react";
 import type { Service, ServiceCategory, APIResponse } from "@/types";
 
 const Services = () => {
-  // 1. Lấy danh sách danh mục
   const { data: categories = [], isLoading: loadingCats } = useQuery<
     ServiceCategory[]
   >({
@@ -18,7 +17,6 @@ const Services = () => {
     },
   });
 
-  // 2. Lấy danh sách tất cả dịch vụ
   const { data: services = [], isLoading: loadingServices } = useQuery<
     Service[]
   >({
@@ -33,7 +31,6 @@ const Services = () => {
 
   return (
     <div className="min-h-screen bg-black text-white pb-20">
-      {/* HEADER SECTION */}
       <section className="relative h-[40vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074')] bg-cover bg-center opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black" />
@@ -57,7 +54,6 @@ const Services = () => {
         </div>
       </section>
 
-      {/* CATEGORIES NAVIGATION (Optional: Quick jump) */}
       <div className="sticky top-0 z-40 bg-black/80 backdrop-blur-md border-b border-white/5 py-4 overflow-x-auto">
         <div className="container mx-auto px-4 flex justify-center gap-6 whitespace-nowrap">
           {categories.map((cat) => (
@@ -72,7 +68,6 @@ const Services = () => {
         </div>
       </div>
 
-      {/* SERVICES LIST BY CATEGORY */}
       <div className="container mx-auto px-4 mt-20 space-y-32">
         {categories.map((category) => {
           const categoryServices = services.filter(
@@ -103,7 +98,6 @@ const Services = () => {
         })}
       </div>
 
-      {/* CTA SECTION */}
       <section className="container mx-auto px-4 mt-40">
         <div className="bg-zinc-900 border border-orange-500/20 p-12 text-center relative overflow-hidden">
           <Scissors

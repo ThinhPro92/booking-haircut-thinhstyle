@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import AdminSidebar from "./AdminSidebar"; // Import Sidebar vừa tạo
+import AdminSidebar from "./AdminSidebar"; 
 
 const AdminLayout = () => (
   <div className="flex min-h-screen bg-black text-white">

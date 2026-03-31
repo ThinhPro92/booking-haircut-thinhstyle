@@ -1,4 +1,3 @@
-// src/interfaces/http/routes/auth.routes.ts
 import { Router } from "express";
 import { validate } from "../../../shared/middlewares/validate.middleware";
 import {

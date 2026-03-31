@@ -35,12 +35,11 @@ export default function AddStaffModal({ isOpen, onClose }: AddStaffModalProps) {
     avatarFile: null,
   });
 
-  // Xử lý khi chọn ảnh
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setFormData({ ...formData, avatarFile: file });
-      setPreviewUrl(URL.createObjectURL(file)); // Tạo link tạm để xem trước
+      setPreviewUrl(URL.createObjectURL(file)); 
     }
   };
 
@@ -56,7 +55,7 @@ export default function AddStaffModal({ isOpen, onClose }: AddStaffModalProps) {
       body.append("name", data.name);
       body.append("email", data.email);
       if (data.avatarFile) {
-        body.append("avatar", data.avatarFile); // Key 'avatar' khớp với upload.single("avatar")
+        body.append("avatar", data.avatarFile); 
       }
 
       return axiosInstance.post("/admin/staffs", body, {
@@ -85,7 +84,6 @@ export default function AddStaffModal({ isOpen, onClose }: AddStaffModalProps) {
         </DialogHeader>
 
         <div className="space-y-4 pt-2">
-          {/* PHẦN UPLOAD ẢNH */}
           <div className="flex flex-col items-center justify-center space-y-2">
             <div
               className="relative w-24 h-24 border-2 border-dashed border-zinc-700 rounded-full flex items-center justify-center overflow-hidden bg-zinc-900 hover:border-orange/50 transition-all cursor-pointer"

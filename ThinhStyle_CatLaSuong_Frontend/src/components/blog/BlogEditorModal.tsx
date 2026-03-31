@@ -65,7 +65,6 @@ export const BlogEditorModal = ({ blog, isOpen, onClose }: Props) => {
       onClose();
     },
     onError: (err: AxiosError<ApiError>) => {
-      // In lỗi chi tiết ra console để nhìn thấy lỗi thật từ Backend
       console.error("Lỗi Backend:", err.response?.data);
       toast.error(err.response?.data?.message || "Đã có lỗi xảy ra");
     },
@@ -84,11 +83,9 @@ export const BlogEditorModal = ({ blog, isOpen, onClose }: Props) => {
 
     const formData = new FormData();
 
-    // 1. Append các trường text trước
     formData.append("title", title.trim());
     formData.append("content", content);
 
-    // 2. Append file SAU CÙNG và kiểm tra đối tượng file
     if (file) {
       console.log("File chuẩn bị gửi:", file.name, file.size, file.type);
       formData.append("coverImage", file);

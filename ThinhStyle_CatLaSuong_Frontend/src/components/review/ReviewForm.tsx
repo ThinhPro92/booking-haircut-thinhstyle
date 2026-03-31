@@ -41,7 +41,6 @@ const reviewSchema = z.object({
     .or(z.literal("")),
 });
 
-// 2. Để Zod tự infer kiểu, không ép kiểu bằng 'as'
 type ReviewFormData = z.infer<typeof reviewSchema>;
 
 interface ReviewFormProps {

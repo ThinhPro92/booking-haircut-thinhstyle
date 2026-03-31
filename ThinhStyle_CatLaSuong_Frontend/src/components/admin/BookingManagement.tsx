@@ -77,12 +77,11 @@ const BookingManagement = () => {
   const { data, isLoading } = useQuery<FetchBookingsResponse>({
     queryKey: ["admin-bookings", page, statusFilter, searchTerm],
     queryFn: async () => {
-      // TÍNH TOÁN SKIP: (Trang hiện tại - 1) * số lượng mỗi trang
       const skip = (page - 1) * itemsPerPage;
 
       const res = await axiosInstance.get("/bookings/admin/all", {
         params: {
-          skip: skip, // Gửi skip thay vì page
+          skip: skip,
           limit: itemsPerPage,
           status: statusFilter === "all" ? "" : statusFilter,
           search: searchTerm,
@@ -124,7 +123,6 @@ const BookingManagement = () => {
       action: string;
       reason?: string;
     }) => {
-      // Nếu là cancel, gửi kèm reason trong body
       if (action === "cancel") {
         return axiosInstance.post(`/bookings/${id}/cancel`, { reason });
       }
@@ -143,7 +141,6 @@ const BookingManagement = () => {
 
   return (
     <div className="p-8 space-y-8 bg-black min-h-screen text-white">
-      {/* Header */}
       <div className="flex justify-between items-start">
         <div>
           <div className="flex items-center gap-2 mb-2">
@@ -167,7 +164,6 @@ const BookingManagement = () => {
         </Button>
       </div>
 
-      {/* Filters */}
       <div className="flex flex-wrap gap-4 items-center justify-between bg-zinc-900/50 p-4 border border-zinc-800 rounded-2xl">
         <div className="relative w-96">
           <Search
@@ -180,7 +176,7 @@ const BookingManagement = () => {
             value={searchTerm}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               setSearchTerm(e.target.value);
-              setPage(1); // Reset page khi tìm kiếm
+              setPage(1);
             }}
           />
         </div>
@@ -213,7 +209,6 @@ const BookingManagement = () => {
         </div>
       </div>
 
-      {/* Table */}
       <div className="bg-zinc-900/20 border border-zinc-800 rounded-[2rem] overflow-hidden backdrop-blur-md">
         <table className="w-full border-collapse">
           <thead>
@@ -247,7 +242,6 @@ const BookingManagement = () => {
               </tr>
             ) : (
               data?.bookings?.map((booking) => {
-                // ĐÃ CẬP NHẬT: Thêm "no-show" vào danh sách trạng thái khóa
                 const isFinalized = [
                   "completed",
                   "cancelled",
@@ -330,7 +324,6 @@ const BookingManagement = () => {
                           <Eye size={16} />
                         </Button>
 
-                        {/* Dropdown bị ẩn nếu isFinalized (gồm no-show) */}
                         {!isFinalized && (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -411,7 +404,7 @@ const BookingManagement = () => {
                                     const reason = prompt(
                                       "Nhập lý do hủy lịch này:",
                                     );
-                                    if (reason === null) return; // Khách nhấn Cancel ở prompt
+                                    if (reason === null) return;
                                     if (!reason.trim()) {
                                       toast.error("Vui lòng nhập lý do hủy");
                                       return;
@@ -442,7 +435,6 @@ const BookingManagement = () => {
         </table>
       </div>
 
-      {/* Pagination - ĐÃ CẬP NHẬT: Hiển thị số trang và sửa logic disable */}
       <div className="flex items-center justify-between px-4">
         <p className="text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em]">
           Hiển thị {data?.bookings?.length || 0} trên {data?.total || 0} lịch
@@ -471,7 +463,6 @@ const BookingManagement = () => {
         </div>
       </div>
 
-      {/* Modals */}
       <DetailBookingAdmin
         booking={selectedBooking}
         isOpen={!!selectedBooking}

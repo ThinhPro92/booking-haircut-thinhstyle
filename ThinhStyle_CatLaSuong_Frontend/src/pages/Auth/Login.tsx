@@ -22,18 +22,16 @@ const Login = () => {
     register,
     handleSubmit,
     trigger,
-    getValues, // Lấy giá trị trực tiếp để check OTP
+    getValues,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { identifier: "", password: "DUMMY_PASSWORD", otp: "" },
-    // Mẹo: Để pass qua validation của Zod khi dùng OTP, ta cho pass mặc định
   });
 
   const handleLogin = async (data: LoginFormValues) => {
     try {
       if (loginMethod === "password") {
-        // Gửi đúng route Backend yêu cầu (Kiểm tra lại xem có phải là /login hay /auth/login)
         await login(data.identifier, data.password);
       } else {
         if (step === 1) {
@@ -58,7 +56,6 @@ const Login = () => {
       navigate("/");
     } catch (err) {
       const error = err as AxiosError<{ message: string }>;
-      // Nếu báo 404, nhắc nhở kiểm tra lại route API
       if (error.response?.status === 404) {
         toast.error("Lỗi hệ thống: Route API không tồn tại (404)");
       } else {
@@ -69,7 +66,6 @@ const Login = () => {
 
   return (
     <div className="max-w-md mx-auto mt-20 p-8 bg-zinc-900 rounded-2xl border border-orange/20 shadow-xl text-white">
-      {/* Selector phương thức đăng nhập */}
       <div className="flex gap-4 mb-8 bg-zinc-800 p-1 rounded-lg">
         <button
           type="button"
@@ -125,7 +121,6 @@ const Login = () => {
           </div>
         )}
 
-        {/* Luôn render Input OTP nhưng ẩn đi nếu chưa đến bước 2 để tránh lỗi register */}
         <div
           className={
             loginMethod === "otp" && step === 2 ? "block space-y-1" : "hidden"

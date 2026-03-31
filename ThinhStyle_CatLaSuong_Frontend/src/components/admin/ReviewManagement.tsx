@@ -147,7 +147,6 @@ const ReviewManagement = () => {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right space-x-2">
-                  {/* CHỈ hiện nút Duyệt nếu đang Pending VÀ KHÔNG PHẢI là "good" */}
                   {review.status === "pending" && review.rating !== "good" && (
                     <Button
                       size="sm"
@@ -163,7 +162,6 @@ const ReviewManagement = () => {
                     </Button>
                   )}
 
-                  {/* Nút Reply: Cho phép phản hồi tất cả các loại để chăm sóc khách hàng */}
                   <Button
                     size="sm"
                     variant="ghost"
@@ -196,7 +194,6 @@ const ReviewManagement = () => {
         </Table>
       </div>
 
-      {/* Modal/Dialog đơn giản để Reply */}
       {replyingId && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl w-full max-w-md space-y-4">

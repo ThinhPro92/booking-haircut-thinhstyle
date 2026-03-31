@@ -5,19 +5,18 @@ export class GetAllStaffsUseCase {
   constructor(private staffRepo: IStaffRepository) {}
 
   async execute() {
-    const staffs = await StaffModel.find({ is_active: true, is_bookable: true })
-      .populate("user_id", "name avatar")
-      .lean()
-      .exec();
+    const staffs = await this.staffRepo.findAll();
 
-    return staffs.map((s: any) => ({
-      id: s._id.toString(),
-      userId: s.user_id._id.toString(),
-      name: s.user_id.name,
-      avatar: s.user_id.avatar,
-      role: s.role,
-      isBookable: s.is_bookable,
-      isActive: s.is_active,
-    }));
+    return staffs
+      .filter((s) => s.isActive && s.isBookable)
+      .map((s) => ({
+        id: s.id,
+        userId: s.userId,
+        name: (s as any).name,
+        avatar: (s as any).avatar,
+        role: s.role,
+        isBookable: s.isBookable,
+        isActive: s.isActive,
+      }));
   }
 }

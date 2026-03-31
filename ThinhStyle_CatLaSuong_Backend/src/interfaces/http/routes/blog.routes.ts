@@ -7,7 +7,6 @@ const router = Router();
 
 router.get("/", blogController.getPublicBlogs);
 router.get("/:id", blogController.getBlogDetail);
-// Admin: Lấy danh sách quản lý (Có phân trang, tìm kiếm)
 router.get(
   "/admin/all",
   authenticateJWT,
@@ -30,7 +29,6 @@ router.put(
   blogController.updateBlog,
 );
 
-// Admin: Ẩn/Hiện bài viết
 router.patch(
   "/:id/toggle",
   authenticateJWT,

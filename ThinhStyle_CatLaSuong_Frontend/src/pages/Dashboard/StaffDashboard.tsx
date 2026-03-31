@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Skeleton } from "@/components/ui/skeleton"; // Đã sửa path import
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Clock,
   Phone,
@@ -35,14 +35,12 @@ const StaffDashboard = () => {
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
 
   const { data: bookings = [], isLoading } = useQuery<Booking[]>({
-    // Thêm activeTab vào đây để khi đổi Tab nó sẽ kích hoạt fetch mới
     queryKey: ["staffBookings", activeTab],
     queryFn: async () => {
       const res = await axiosInstance.get<APIResponse<Booking[]>>(
         "/bookings/staff",
         {
           params: {
-            // Nếu activeTab là 'all', không gửi status để backend lấy tất cả
             status: activeTab === "all" ? undefined : activeTab,
             limit: 50,
           },
@@ -67,7 +65,6 @@ const StaffDashboard = () => {
       return axiosInstance.post(`/bookings/${id}/${action}`);
     },
     onSuccess: (_, _variables) => {
-      // Thêm dấu _ để fix lỗi unused variables
       queryClient.invalidateQueries({ queryKey: ["staffBookings"] });
       toast.success(`Thao tác thành công`);
     },
@@ -78,7 +75,6 @@ const StaffDashboard = () => {
 
   const qrCheckInMutation = useMutation({
     mutationFn: async (qrCodeValue: string) => {
-      // Sửa 'code' thành 'qrData' để khớp với Controller
       return axiosInstance.post("/bookings/check-in-qr", {
         qrData: qrCodeValue,
       });
@@ -97,7 +93,6 @@ const StaffDashboard = () => {
   return (
     <div className="min-h-screen bg-black text-white">
       <div className="container mx-auto max-w-5xl py-6 px-4">
-        {/* Header gọn gàng hơn */}
         <header className="mb-6 flex flex-col md:flex-row justify-between items-center bg-zinc-900/40 p-5 rounded-3xl border border-zinc-800 gap-4">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-orange flex items-center justify-center shadow-lg shadow-orange/20">
@@ -167,7 +162,6 @@ const StaffDashboard = () => {
                   >
                     <CardContent className="p-4">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        {/* Cột 1: Khách hàng */}
                         <div className="flex items-center gap-3 min-w-[180px]">
                           <div className="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center text-orange">
                             <UserIcon size={18} />
@@ -186,7 +180,6 @@ const StaffDashboard = () => {
                           </div>
                         </div>
 
-                        {/* Cột 2: Dịch vụ & Giờ */}
                         <div className="flex-1 border-l border-zinc-800 pl-4">
                           <div className="flex items-center gap-2 mb-1">
                             <Clock size={12} className="text-zinc-500" />
@@ -217,7 +210,6 @@ const StaffDashboard = () => {
                           </p>
                         </div>
 
-                        {/* Cột 3: Nút bấm */}
                         <div className="flex items-center gap-2">
                           {booking.status === "pending" && (
                             <Button

@@ -17,14 +17,12 @@ const AdminSidebar = () => {
   const { user, logout } = useAuthStore();
 
   const menuItems = [
-    // Dashboard dành riêng cho Admin
     {
       title: "Tổng quan",
       path: "/admin/dashboard",
       icon: <LayoutDashboard size={20} />,
       roles: ["admin"],
     },
-    // Dashboard dành riêng cho Staff
     {
       title: "Lịch làm việc",
       path: "/staff/dashboard",
@@ -49,10 +47,9 @@ const AdminSidebar = () => {
       icon: <Newspaper size={20} />,
       roles: ["admin"],
     },
-    // NHÓM QUẢN LÝ THỰC ĐƠN
     {
       title: "Danh mục dịch vụ",
-      path: "/admin/categories", // Đường dẫn tới trang CategoryManagement
+      path: "/admin/categories",
       icon: <ListTree size={20} />,
       roles: ["admin"],
     },
@@ -70,14 +67,12 @@ const AdminSidebar = () => {
     },
   ];
 
-  // Lọc menu: Chỉ hiện item mà role của user có quyền
   const filteredMenu = menuItems.filter((item) =>
     item.roles.includes(user?.role || ""),
   );
 
   return (
     <aside className="w-64 bg-zinc-950 border-r border-zinc-900 flex flex-col h-screen sticky top-0">
-      {/* Logo Section */}
       <div className="p-8">
         <h2 className="text-2xl font-black italic tracking-tighter text-white uppercase">
           Thịnh <span className="text-orange">Style</span>
@@ -90,10 +85,8 @@ const AdminSidebar = () => {
         </div>
       </div>
 
-      {/* Navigation */}
       <nav className="flex-1 px-4 space-y-1">
         {filteredMenu.map((item) => {
-          // Thêm một tiêu đề nhỏ để phân cách nếu muốn (Tùy chọn)
           const isServiceGroup = item.path.includes("categories");
 
           return (
@@ -129,7 +122,6 @@ const AdminSidebar = () => {
         })}
       </nav>
 
-      {/* User & Logout Section */}
       <div className="p-4 border-t border-zinc-900 space-y-4">
         <div className="flex items-center gap-3 px-4 py-3 bg-zinc-900/30 rounded-2xl border border-zinc-800/50 backdrop-blur-sm">
           <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-orange to-yellow-500 flex items-center justify-center text-black shadow-lg">

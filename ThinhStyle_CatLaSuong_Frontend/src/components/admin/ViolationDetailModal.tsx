@@ -45,18 +45,16 @@ const ViolationDetailModal = ({
     }) =>
       axiosInstance.post(`/admin/customers/${customerId}/blacklist`, {
         reason,
-        isBlacklist, // <--- Quan trọng: Phải gửi cái này lên
+        isBlacklist,
       }),
     onSuccess: (_, variables) => {
       toast.success(
         variables.isBlacklist ? "Đã chặn khách hàng" : "Đã khôi phục hoạt động",
       );
-      // Refetch cả danh sách lẫn chi tiết để cập nhật Badge ngay lập tức
       queryClient.invalidateQueries({ queryKey: ["violations"] });
       queryClient.invalidateQueries({
         queryKey: ["violationDetail", customerId],
       });
-      // Không cần đóng modal ngay để admin thấy trạng thái thay đổi
     },
   });
 

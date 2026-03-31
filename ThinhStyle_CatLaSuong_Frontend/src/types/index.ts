@@ -65,7 +65,7 @@ export interface Booking {
   staffId: string;
   staff?: Staff;
   customerId: string;
-  customer?: User; // Thêm dòng này để lấy thông tin khách (tên, avatar)
+  customer?: User;
   isReviewed?: boolean;
   startTime: string;
   barberEndTime: string;

@@ -6,10 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, Calendar, User, ArrowRight, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom"; // Thêm Link để điều hướng
+import { Link } from "react-router-dom"; 
 import dayjs from "dayjs";
 
-// Interface đồng bộ với thực tế
 interface BlogPost {
   id: string;
   title: string;
@@ -18,7 +17,7 @@ interface BlogPost {
   author: string;
   category: string;
   thumbnail: string;
-  coverImage: string; // Thêm coverImage phòng trường hợp thumbnail trống
+  coverImage: string; 
   createdAt: string;
 }
 
@@ -29,7 +28,6 @@ const BlogPage = () => {
     queryKey: ["blog-posts"],
     queryFn: async () => {
       const res = await axiosInstance.get("/blogs");
-      // Lưu ý: Kiểm tra lại cấu trúc res.data của bạn
       return res.data.data;
     },
   });
@@ -49,7 +47,6 @@ const BlogPage = () => {
   return (
     <div className="min-h-screen bg-black text-white py-12 px-4">
       <div className="container mx-auto max-w-6xl">
-        {/* Header Section */}
         <div className="text-center mb-16">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -63,7 +60,6 @@ const BlogPage = () => {
           </p>
         </div>
 
-        {/* Search Bar */}
         <div className="relative max-w-md mx-auto mb-12">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 w-5 h-5" />
           <Input
@@ -74,7 +70,6 @@ const BlogPage = () => {
           />
         </div>
 
-        {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredPosts.map((post, index) => (
             <motion.div
@@ -84,7 +79,6 @@ const BlogPage = () => {
               transition={{ delay: index * 0.1 }}
             >
               <Card className="bg-zinc-900 border-zinc-800 overflow-hidden group hover:border-orange/50 transition-all h-full flex flex-col">
-                {/* Ảnh bài viết - Đã xóa ảnh mặc định */}
                 <Link
                   to={`/blog/${post.id}`}
                   className="relative h-56 overflow-hidden block"
@@ -94,7 +88,6 @@ const BlogPage = () => {
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     onError={(e) => {
-                      // Fallback nếu ảnh thật bị lỗi link
                       (e.currentTarget as HTMLImageElement).src =
                         "https://placehold.co/600x400/18181b/f59e0b?text=THINHSTYLE";
                     }}
@@ -143,7 +136,6 @@ const BlogPage = () => {
           ))}
         </div>
 
-        {/* Empty State */}
         {filteredPosts.length === 0 && !isLoading && (
           <div className="text-center py-20">
             <div className="inline-block p-6 rounded-full bg-zinc-900 mb-4">

@@ -44,3 +44,4 @@ yarn-error.log*
 # --- Optional: OS specific ---
 .project
 .settings/
+CLEAN_ARCHITECTURE_REFACTOR.md

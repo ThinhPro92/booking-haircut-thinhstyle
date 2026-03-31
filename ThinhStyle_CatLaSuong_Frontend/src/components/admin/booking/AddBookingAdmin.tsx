@@ -17,7 +17,6 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { APIResponse, Staff, Service } from "@/types";
 
-// Schema cần điều chỉnh serviceIds để khớp với form admin
 const bookingSchema = z.object({
   customerName: z.string().min(2, "Tên khách hàng tối thiểu 2 ký tự"),
   customerPhone: z
@@ -66,12 +65,10 @@ export const AddBookingAdmin = ({
     },
   });
 
-  // Theo dõi giá trị để fetch slots
   const watchStaffId = useWatch({ control, name: "staffId" });
   const watchServiceIds = useWatch({ control, name: "serviceIds" });
   const watchStartTime = useWatch({ control, name: "startTime" });
 
-  // 1. Lấy danh sách thợ
   const { data: staffList = [] } = useQuery<Staff[]>({
     queryKey: ["staffs"],
     queryFn: async () => {
@@ -80,7 +77,6 @@ export const AddBookingAdmin = ({
     },
   });
 
-  // 2. Lấy danh sách dịch vụ (để admin chọn)
   const { data: services = [] } = useQuery<Service[]>({
     queryKey: ["services-admin"],
     queryFn: async () => {
@@ -89,7 +85,6 @@ export const AddBookingAdmin = ({
     },
   });
 
-  // 3. Lấy khung giờ trống (Giống hệt bên khách hàng)
   const { data: slots = [], isLoading: isLoadingSlots } = useQuery<TimeSlot[]>({
     queryKey: [
       "available-slots-admin",
@@ -140,7 +135,6 @@ export const AddBookingAdmin = ({
           onSubmit={handleSubmit((data) => createMutation.mutate(data))}
           className="space-y-6 pt-4"
         >
-          {/* Thông tin khách hàng */}
           <div className="grid grid-cols-2 gap-4">
             <Input
               {...register("customerName")}
@@ -160,7 +154,6 @@ export const AddBookingAdmin = ({
             </div>
           </div>
 
-          {/* Chọn Barber và Dịch vụ */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-[10px] font-black uppercase text-zinc-500">
@@ -171,7 +164,7 @@ export const AddBookingAdmin = ({
                 className="w-full bg-zinc-900 border-zinc-800 rounded-xl h-10 px-3 text-sm"
                 onChange={(e) => {
                   setValue("staffId", e.target.value);
-                  setValue("startTime", ""); // Reset giờ khi đổi thợ
+                  setValue("startTime", ""); 
                 }}
               >
                 <option value="">Chọn thợ...</option>
@@ -211,7 +204,6 @@ export const AddBookingAdmin = ({
 
           <hr className="border-zinc-800" />
 
-          {/* Chọn Ngày và Giờ */}
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <label className="text-[10px] font-black uppercase text-zinc-500">

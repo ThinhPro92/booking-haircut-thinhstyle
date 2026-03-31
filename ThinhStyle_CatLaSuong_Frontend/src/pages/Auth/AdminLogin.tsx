@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-// Định nghĩa schema validation đơn giản
 const adminLoginSchema = z.object({
   email: z.string().email("Email không hợp lệ"),
   password: z.string().min(6, "Mật khẩu phải ít nhất 6 ký tự"),
@@ -36,14 +35,12 @@ const AdminLogin = () => {
         return;
       }
 
-      // Kiểm tra đổi mật khẩu (Chỉ dành cho staff)
       if (user?.role === "staff" && user?.mustChangePassword) {
         toast.warning("Tài khoản mới: Vui lòng thay đổi mật khẩu!");
         navigate("/admin/change-password");
         return;
       }
 
-      // ĐIỀU HƯỚNG THEO ROLE
       toast.success("Hệ thống đã sẵn sàng");
       if (user?.role === "admin") {
         navigate("/admin/dashboard");

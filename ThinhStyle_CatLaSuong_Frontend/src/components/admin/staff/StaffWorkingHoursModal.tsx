@@ -96,7 +96,6 @@ const StaffWorkingHoursModal = ({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           <div className="space-y-4">
-            {/* Toggle Áp dụng cả tuần */}
             <div
               onClick={() => setApplyAllWeek(!applyAllWeek)}
               className={`p-4 border-2 cursor-pointer transition-all flex items-center justify-between ${
@@ -118,7 +117,6 @@ const StaffWorkingHoursModal = ({
               />
             </div>
 
-            {/* Chọn thứ trong tuần (Ẩn nếu chọn cả tuần) */}
             {!applyAllWeek && (
               <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
                 <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-wider">
@@ -139,7 +137,6 @@ const StaffWorkingHoursModal = ({
               </div>
             )}
 
-            {/* Chọn giờ */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-wider flex items-center gap-2">

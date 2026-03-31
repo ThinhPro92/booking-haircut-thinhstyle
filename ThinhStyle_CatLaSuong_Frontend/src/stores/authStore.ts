@@ -27,7 +27,6 @@ interface AuthState {
 
   login: (identifier: string, password: string) => Promise<void>;
 
-  // Hàm mới cho Staff/Admin đổi mật khẩu lần đầu
   updateFirstPassword: (newPassword: string) => Promise<void>;
 
   checkAuth: () => Promise<void>;
@@ -87,9 +86,9 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
         try {
           await axiosInstance.post("/auth/change-password", {
-            oldPassword: "123456", // Backend thường check pass cũ để bảo mật
+            oldPassword: "123456",
             newPassword,
-            confirmPassword: newPassword, // Thêm cái này để pass qua Validation của DTO
+            confirmPassword: newPassword,
           });
 
           set((state) => ({

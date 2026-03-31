@@ -33,7 +33,6 @@ export const DetailBookingAdmin = ({
     enabled: isOpen,
   });
 
-  // 2. Fetch chi tiết dịch vụ nếu booking truyền vào không có sẵn mảng services
   const { data: detailServices = [], isLoading: isLoadingServices } = useQuery<
     Service[]
   >({
@@ -44,7 +43,6 @@ export const DetailBookingAdmin = ({
       );
       return res.data.data;
     },
-    // Chỉ chạy khi Modal mở và booking hiện tại không có dữ liệu dịch vụ bên trong
     enabled:
       !!booking &&
       isOpen &&
@@ -53,7 +51,6 @@ export const DetailBookingAdmin = ({
 
   if (!booking) return null;
 
-  // Logic hiển thị thợ
   const displayStaffName =
     booking.staff?.name ||
     staffList.find(
@@ -61,10 +58,8 @@ export const DetailBookingAdmin = ({
     )?.name ||
     "Tự động phân công";
 
-  // Quyết định nguồn dữ liệu dịch vụ (ưu tiên dữ liệu có sẵn, nếu không thì dùng dữ liệu vừa fetch)
   const services = booking.services?.length ? booking.services : detailServices;
 
-  // Tính tổng tiền dựa trên danh sách dịch vụ thực tế
   const totalPrice =
     services.reduce((sum, s) => sum + s.price, 0) || booking.totalPrice || 0;
 
@@ -78,7 +73,6 @@ export const DetailBookingAdmin = ({
         </DialogHeader>
 
         <div className="space-y-6 pt-4">
-          {/* Mã lịch & Trạng thái */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-zinc-900 p-4 rounded-2xl border border-zinc-800">
               <p className="text-[10px] text-zinc-500 font-black uppercase mb-1">
@@ -104,7 +98,6 @@ export const DetailBookingAdmin = ({
           </div>
 
           <div className="space-y-4">
-            {/* Thông tin khách & Thợ */}
             <div className="flex items-start gap-3">
               <div className="p-2 bg-zinc-900 rounded-lg">
                 <User size={18} className="text-zinc-400" />
@@ -122,7 +115,6 @@ export const DetailBookingAdmin = ({
               </div>
             </div>
 
-            {/* Danh sách Dịch vụ */}
             <div className="flex items-start gap-3">
               <div className="p-2 bg-zinc-900 rounded-lg">
                 <Scissors size={18} className="text-zinc-400" />
@@ -156,7 +148,6 @@ export const DetailBookingAdmin = ({
               </div>
             </div>
 
-            {/* Tổng tiền */}
             <div className="flex items-start gap-3 border-t border-zinc-800 pt-4">
               <div className="p-2 bg-zinc-900 rounded-lg">
                 <CreditCard size={18} className="text-orange" />

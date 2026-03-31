@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { AxiosError } from "axios";
 
-// Định nghĩa cấu trúc dữ liệu form
 interface ForgotPasswordForm {
   phone: string;
   otp: string;
@@ -27,12 +26,10 @@ const ForgotPassword = () => {
   const onSubmit = async (data: ForgotPasswordForm) => {
     try {
       if (step === 1) {
-        // Bước 1: Gửi OTP đến số điện thoại
         await sendOtp(data.phone, "reset_password");
         setStep(2);
         toast.info("Mã xác thực đã được gửi đến thiết bị của bạn");
       } else {
-        // Bước 2: Xác thực OTP và cập nhật mật khẩu mới
         await verifyOtp({
           phone: data.phone,
           otp: data.otp,
@@ -43,7 +40,6 @@ const ForgotPassword = () => {
         navigate("/auth/login");
       }
     } catch (err) {
-      // Ép kiểu lỗi từ Axios để lấy message từ Backend
       const error = err as AxiosError<{ message: string }>;
       toast.error(
         error.response?.data?.message || "Đã có lỗi xảy ra, vui lòng thử lại",
